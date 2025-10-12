@@ -1,53 +1,44 @@
 package beans;
 
-//ATRIBUTOS
 public class Produto {
-    private String proCodigo;      // PK
-    private String proNome;        // nome do produto
-    private String proDescricao;   // descricao do produto
-    private int proPrecoVenda;     // Preco de venda do produto
-    private int proQtdEstoque;     // quantidade em estoque
+    private int   proCodigo;        
+    private String proNome;
+    private String proDescricao;
+    private float  proPrecoVenda;
+    private int    proQtdEstoque;
 
-    
-    //Getters and setters
-            
-    public String getProCodigo() { 
+    public int getProCodigo() { 
         return proCodigo; 
     }
-    
-    public void setProCodigo(String proCodigo) { 
+    public void setProCodigo(int proCodigo) { 
         this.proCodigo = proCodigo; 
     }
-    
-    public String getProNome() { 
+
+    public String getProNome() {
         return proNome; 
     }
-    
-    public void setProNome(String proNome) { 
+    public void setProNome(String proNome) {
         this.proNome = proNome; 
     }
-    
+
     public String getProDescricao() { 
         return proDescricao; 
     }
-    
     public void setProDescricao(String proDescricao) { 
         this.proDescricao = proDescricao; 
     }
-    
-    public int getProPrecoVenda() { 
+
+    public float getProPrecoVenda() { 
         return proPrecoVenda; 
     }
-    
-    public void setProPrecoVenda(int proPrecoVenda) {
+    public void setProPrecoVenda(float proPrecoVenda) { 
         this.proPrecoVenda = proPrecoVenda; 
     }
-    
+
     public int getProQtdEstoque() { 
         return proQtdEstoque; 
     }
-    
     public void setProQtdEstoque(int proQtdEstoque) { 
-        this.proQtdEstoque = proQtdEstoque;
+        this.proQtdEstoque = proQtdEstoque; 
     }
 }

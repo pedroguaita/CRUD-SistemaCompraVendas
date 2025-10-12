@@ -39,13 +39,11 @@ public class TelaFornecedor extends javax.swing.JFrame {
         jLabel6 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
         txt_Rua = new javax.swing.JTextField();
-        txt_Numero = new javax.swing.JTextField();
         txt_Bairro = new javax.swing.JLabel();
         txt_bairro = new javax.swing.JTextField();
         jLabel8 = new javax.swing.JLabel();
         txt_Cidade = new javax.swing.JTextField();
         jLabel9 = new javax.swing.JLabel();
-        txt_Estado = new javax.swing.JTextField();
         jLabel10 = new javax.swing.JLabel();
         jLabel11 = new javax.swing.JLabel();
         txt_Telefone = new javax.swing.JTextField();
@@ -57,6 +55,8 @@ public class TelaFornecedor extends javax.swing.JFrame {
         tbl_Fornecedores = new javax.swing.JTable();
         jLabel12 = new javax.swing.JLabel();
         txt_CEP = new javax.swing.JTextField();
+        spn_Numero = new javax.swing.JSpinner();
+        cmb_Estado = new javax.swing.JComboBox();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -91,8 +91,6 @@ public class TelaFornecedor extends javax.swing.JFrame {
 
         txt_Rua.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
 
-        txt_Numero.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-
         txt_Bairro.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         txt_Bairro.setText("BAIRRO:");
 
@@ -105,8 +103,6 @@ public class TelaFornecedor extends javax.swing.JFrame {
 
         jLabel9.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         jLabel9.setText("ESTADO:");
-
-        txt_Estado.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
 
         jLabel10.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         jLabel10.setText("E-MAIL:");
@@ -144,17 +140,17 @@ public class TelaFornecedor extends javax.swing.JFrame {
 
         tbl_Fornecedores.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null, null}
+                {null, null, null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null, null, null}
             },
             new String [] {
-                "CÓDIGO", "NOME ", "NOME FANTASIA", "CNPJ", "RUA", "BAIRRO", "CIDADE", "ESTADO", "E-MAIL", "TELEFONE"
+                "CÓDIGO", "NOME ", "NOME FANTASIA", "CNPJ", "RUA", "BAIRRO", "CIDADE", "ESTADO", "CEP", "E-MAIL", "TELEFONE"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false, false, false, true, true, false
+                false, false, false, false, false, false, false, true, true, true, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
@@ -165,6 +161,8 @@ public class TelaFornecedor extends javax.swing.JFrame {
 
         jLabel12.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         jLabel12.setText("CEP:");
+
+        cmb_Estado.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "AC", "AL", "AM", "AP", "BA", "CE", "DF", "ES", "GO", "MA", "MG", "MS", "MT", "PA", "PB", "PE", "PI", "PR", "RJ", "RN", "RO", "RR", "RS", "SC", "SE", "SP", "TO" }));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -198,7 +196,7 @@ public class TelaFornecedor extends javax.swing.JFrame {
                                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                                 .addComponent(jLabel7)
                                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                                .addComponent(txt_Numero, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                .addComponent(spn_Numero, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
                                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                                 .addComponent(jLabel12)
                                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -232,7 +230,7 @@ public class TelaFornecedor extends javax.swing.JFrame {
                                     .addGap(18, 18, 18)
                                     .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                         .addComponent(txt_bairro)
-                                        .addComponent(txt_Estado))))
+                                        .addComponent(cmb_Estado, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE))))
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                                 .addComponent(jLabel11)
                                 .addGap(18, 18, 18)
@@ -266,11 +264,11 @@ public class TelaFornecedor extends javax.swing.JFrame {
                     .addComponent(jLabel6)
                     .addComponent(jLabel7)
                     .addComponent(txt_Rua, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txt_Numero, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txt_Bairro)
                     .addComponent(txt_bairro, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel12)
-                    .addComponent(txt_CEP, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txt_CEP, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(spn_Numero, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -278,7 +276,7 @@ public class TelaFornecedor extends javax.swing.JFrame {
                         .addComponent(txt_Cidade, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                         .addComponent(jLabel9)
-                        .addComponent(txt_Estado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(cmb_Estado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -292,7 +290,7 @@ public class TelaFornecedor extends javax.swing.JFrame {
                     .addComponent(btn_Salvar)
                     .addComponent(btn_Limpar)
                     .addComponent(btn_Listar))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 30, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 29, Short.MAX_VALUE)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 96, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
@@ -308,10 +306,10 @@ public class TelaFornecedor extends javax.swing.JFrame {
         txt_NomeFantasia.setText("");
         txt_CNPJ.setText("");
         txt_Rua.setText("");
-        txt_Numero.setText("");
+        spn_Numero.setValue(0);                 
         txt_bairro.setText("");
         txt_Cidade.setText("");
-        txt_Estado.setText("");
+        cmb_Estado.setSelectedIndex(0);         
         txt_CEP.setText("");
         txt_Email.setText("");
         txt_Telefone.setText("");
@@ -320,69 +318,63 @@ public class TelaFornecedor extends javax.swing.JFrame {
 
     private void btn_ListarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_ListarActionPerformed
         // TODO add your handling code here:
-        
-        // busca todos os fornecedores no banco e preenche a tabela
-        try {
-            dao.FornecedorDAO dao = new dao.FornecedorDAO();
-            java.util.List<beans.Fornecedor> lista = dao.listar(); // método listar() no DAO
-            javax.swing.table.DefaultTableModel model =
-                    (javax.swing.table.DefaultTableModel) tbl_Fornecedores.getModel();
-            model.setRowCount(0); // limpa a tabela
+            try {
+           dao.FornecedorDAO dao = new dao.FornecedorDAO();
+           java.util.List<beans.Fornecedor> lista = dao.listar();
+           javax.swing.table.DefaultTableModel model =
+                   (javax.swing.table.DefaultTableModel) tbl_Fornecedores.getModel();
+           model.setRowCount(0);
 
-            for (beans.Fornecedor f : lista) {
-                model.addRow(new Object[]{
-                    f.getForCodigo(),
-                    f.getForNome(),
-                    f.getForNomeFant(),
-                    f.getForCnpj(),
-                    f.getForRua(),
-                    f.getForBairro(),
-                    f.getForCidade(),
-                    f.getForEstado(),
-                    f.getForCep(),
-                    f.getForEmail(),
-                    f.getForTelefone()
-                });
-            }
-        } catch (Exception e) {
-            javax.swing.JOptionPane.showMessageDialog(this,
-                "Erro ao listar fornecedores: " + e.getMessage());
-        }
+           for (beans.Fornecedor f : lista) {
+               model.addRow(new Object[]{
+                   f.getForCodigo(),
+                   f.getForNome(),
+                   f.getForNomeFant(),
+                   f.getForCnpj(),
+                   f.getForRua(),
+                   f.getForBairro(),
+                   f.getForCidade(),
+                   f.getForEstado(),
+                   f.getForCep(),
+                   f.getForEmail(),
+                   f.getForTelefone()
+               });
+           }
+       } catch (Exception e) {
+           javax.swing.JOptionPane.showMessageDialog(this, "Erro ao listar fornecedores: " + e.getMessage());
+       }
     }//GEN-LAST:event_btn_ListarActionPerformed
 
     private void btn_SalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_SalvarActionPerformed
         // TODO add your handling code here:
-        
-          // lê os campos, monta o objeto e grava no banco
-        try {
-            beans.Fornecedor f = new beans.Fornecedor();
-            f.setForCodigo(txt_Codigo.getText().trim());
-            f.setForNome(txt_Nome.getText().trim());
-            f.setForNomeFant(txt_NomeFantasia.getText().trim());
-            f.setForCnpj(txt_CNPJ.getText().trim());
-            f.setForRua(txt_Rua.getText().trim());
-            f.setForNumero(txt_Numero.getText().trim());
-            f.setForBairro(txt_bairro.getText().trim());
-            f.setForCidade(txt_Cidade.getText().trim());
-            f.setForEstado(txt_Estado.getText().trim());
-            f.setForEstado(txt_CEP.getText().trim());
-            f.setForEmail(txt_Email.getText().trim());
-            f.setForTelefone(txt_Telefone.getText().trim());
+            try {
+           beans.Fornecedor f = new beans.Fornecedor();
 
-          
-            dao.FornecedorDAO dao = new dao.FornecedorDAO();
-            dao.inserir(f);
+           f.setForCodigo(Integer.parseInt(txt_Codigo.getText().trim())); 
+           f.setForNome(txt_Nome.getText().trim());
+           f.setForNomeFant(txt_NomeFantasia.getText().trim());
+           f.setForCnpj(txt_CNPJ.getText().trim());
+           f.setForRua(txt_Rua.getText().trim());
+           f.setForNumero((Integer) spn_Numero.getValue());              
+           f.setForBairro(txt_bairro.getText().trim());
+           f.setForCidade(txt_Cidade.getText().trim());
+           f.setForEstado(cmb_Estado.getSelectedItem().toString());
+           f.setForCep(txt_CEP.getText().trim());                       
+           f.setForEmail(txt_Email.getText().trim());
+           f.setForTelefone(txt_Telefone.getText().trim());
 
-            javax.swing.JOptionPane.showMessageDialog(this, "Fornecedor salvo com sucesso!");
+           dao.FornecedorDAO dao = new dao.FornecedorDAO();
+           dao.inserir(f);
 
-            // atualiza a lista e limpa a tela
-            btn_ListarActionPerformed(null);
-            btn_LimparActionPerformed(null);
+           javax.swing.JOptionPane.showMessageDialog(this, "Fornecedor salvo com sucesso!");
+           btn_ListarActionPerformed(null);
+           btn_LimparActionPerformed(null);
 
-        } catch (Exception e) {
-            javax.swing.JOptionPane.showMessageDialog(this,
-                "Erro ao salvar fornecedor: " + e.getMessage());
-        }
+       } catch (NumberFormatException e) {
+           javax.swing.JOptionPane.showMessageDialog(this, "Código/Número inválido. Use apenas números.");
+       } catch (Exception e) {
+           javax.swing.JOptionPane.showMessageDialog(this, "Erro ao salvar fornecedor: " + e.getMessage());
+       }
     }//GEN-LAST:event_btn_SalvarActionPerformed
 
     /**
@@ -423,6 +415,7 @@ public class TelaFornecedor extends javax.swing.JFrame {
     private javax.swing.JButton btn_Limpar;
     private javax.swing.JButton btn_Listar;
     private javax.swing.JButton btn_Salvar;
+    private javax.swing.JComboBox cmb_Estado;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
@@ -436,6 +429,7 @@ public class TelaFornecedor extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JSpinner spn_Numero;
     private javax.swing.JTable tbl_Fornecedores;
     private javax.swing.JLabel txt_Bairro;
     private javax.swing.JTextField txt_CEP;
@@ -443,10 +437,8 @@ public class TelaFornecedor extends javax.swing.JFrame {
     private javax.swing.JTextField txt_Cidade;
     private javax.swing.JTextField txt_Codigo;
     private javax.swing.JTextField txt_Email;
-    private javax.swing.JTextField txt_Estado;
     private javax.swing.JTextField txt_Nome;
     private javax.swing.JTextField txt_NomeFantasia;
-    private javax.swing.JTextField txt_Numero;
     private javax.swing.JTextField txt_Rua;
     private javax.swing.JTextField txt_Telefone;
     private javax.swing.JTextField txt_bairro;

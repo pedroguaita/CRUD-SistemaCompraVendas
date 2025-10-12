@@ -4,8 +4,10 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 
 public class Conexao {
-    // Ajuste usuário/senha/porta 
-    private static final String URL  = "jdbc:mysql://localhost:3306/bd_compras_vendas?useTimezone=true&serverTimezone=UTC";
+
+    // Ajuste usuário/senha/porta e timezone
+    private static final String URL = 
+        "jdbc:mysql://localhost:3306/bd_compras_vendas?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Sao_Paulo";
     private static final String USER = "root";
     private static final String PASS = "Scoobyguaita2010";
 

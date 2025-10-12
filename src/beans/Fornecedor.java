@@ -1,39 +1,39 @@
 package beans;
 
-//ATRIBUTOS
+// ATRIBUTOS
 public class Fornecedor {
-    private String forCodigo;    // PK
+    private int    forCodigo;    // P
     private String forNome;      // nome
     private String forNomeFant;  // nome fantasia
     private String forCnpj;      // CNPJ
     private String forRua;       // rua
-    private String forNumero;    // numero
+    private int    forNumero;    // número
     private String forBairro;    // bairro
     private String forCidade;    // cidade
-    private String forEstado;    // estado
-    private String forCep;       // cep
-    private String forEmail;     // email
+    private String forEstado;    // UF 
+    private String forCep;       // CEP
+    private String forEmail;     // e-mail
     private String forTelefone;  // telefone
 
-    //Getters and setters
-    public String getForCodigo() { 
+    // Getters e setters
+    public int getForCodigo() { 
         return forCodigo; 
     }
-    public void setForCodigo(String forCodigo) { 
+    public void setForCodigo(int forCodigo) { 
         this.forCodigo = forCodigo; 
     }
 
     public String getForNome() { 
-        return forNome; 
+        return forNome;
     }
     public void setForNome(String forNome) {
         this.forNome = forNome; 
     }
 
-    public String getForNomeFant() {
-        return forNomeFant; 
+    public String getForNomeFant() { 
+        return forNomeFant;
     }
-    public void setForNomeFant(String forNomeFant) { 
+    public void setForNomeFant(String forNomeFant) {
         this.forNomeFant = forNomeFant; 
     }
 
@@ -45,21 +45,21 @@ public class Fornecedor {
     }
 
     public String getForRua() { 
-        return forRua; 
+        return forRua;
     }
     public void setForRua(String forRua) { 
         this.forRua = forRua; 
     }
 
-    public String getForNumero() {
-        return forNumero;
+    public int getForNumero() { 
+        return forNumero; 
     }
-    public void setForNumero(String forNumero) { 
+    public void setForNumero(int forNumero) { 
         this.forNumero = forNumero;
     }
 
     public String getForBairro() { 
-        return forBairro;
+        return forBairro; 
     }
     public void setForBairro(String forBairro) { 
         this.forBairro = forBairro; 
@@ -76,7 +76,7 @@ public class Fornecedor {
         return forEstado; 
     }
     public void setForEstado(String forEstado) {
-        this.forEstado = forEstado;
+        this.forEstado = forEstado; 
     }
 
     public String getForCep() { 
@@ -89,14 +89,14 @@ public class Fornecedor {
     public String getForEmail() { 
         return forEmail; 
     }
-    public void setForEmail(String forEmail) { 
-        this.forEmail = forEmail; 
+    public void setForEmail(String forEmail) {
+        this.forEmail = forEmail;
     }
 
     public String getForTelefone() { 
         return forTelefone; 
     }
-    public void setForTelefone(String forTelefone) { 
+    public void setForTelefone(String forTelefone) {
         this.forTelefone = forTelefone; 
     }
 }

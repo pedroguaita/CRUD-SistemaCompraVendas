@@ -8,6 +8,7 @@ public class TelaProduto extends javax.swing.JFrame {
      */
     public TelaProduto() {
         initComponents();
+         spn_Estoque.setModel(new javax.swing.SpinnerNumberModel(0, 0, Integer.MAX_VALUE, 1));
     }
 
     /**
@@ -29,12 +30,12 @@ public class TelaProduto extends javax.swing.JFrame {
         txt_Nome = new javax.swing.JTextField();
         txt_Preco = new javax.swing.JTextField();
         txt_Descricao = new javax.swing.JTextField();
-        txt_Estoque = new javax.swing.JTextField();
         jScrollPane1 = new javax.swing.JScrollPane();
         tbl_Produtos = new javax.swing.JTable();
         btn_Salvar = new javax.swing.JButton();
         btn_Limpar = new javax.swing.JButton();
         btn_Listar = new javax.swing.JButton();
+        spn_Estoque = new javax.swing.JSpinner();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -127,7 +128,7 @@ public class TelaProduto extends javax.swing.JFrame {
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(txt_Descricao, javax.swing.GroupLayout.PREFERRED_SIZE, 302, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(txt_Estoque, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                                    .addComponent(spn_Estoque, javax.swing.GroupLayout.PREFERRED_SIZE, 72, javax.swing.GroupLayout.PREFERRED_SIZE)))))
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(jLabel2)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -150,13 +151,17 @@ public class TelaProduto extends javax.swing.JFrame {
                     .addComponent(jLabel4)
                     .addComponent(txt_Nome, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txt_Descricao, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel5)
-                    .addComponent(jLabel6)
-                    .addComponent(txt_Preco, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txt_Estoque, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 71, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel5)
+                            .addComponent(jLabel6)
+                            .addComponent(txt_Preco, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(21, 21, 21)
+                        .addComponent(spn_Estoque, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 63, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btn_Salvar)
                     .addComponent(btn_Limpar)
@@ -199,25 +204,53 @@ public class TelaProduto extends javax.swing.JFrame {
     private void btn_SalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_SalvarActionPerformed
         // TODO add your handling code here:
 
-            try {
-            // Cria um objeto Produto e preenche com os dados da tela
+                try {
+            // --- Validações básicas de campos obrigatórios ---
+            if (txt_Codigo.getText().trim().isEmpty()) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Informe o CÓDIGO (inteiro).");
+                txt_Codigo.requestFocus();
+                return;
+            }
+            if (txt_Nome.getText().trim().isEmpty()) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Informe o NOME.");
+                txt_Nome.requestFocus();
+                return;
+            }
+
+            // --- Monta o bean Produto a partir da tela ---
             beans.Produto p = new beans.Produto();
-            p.setProCodigo(txt_Codigo.getText().trim());
+
+            // Código agora é INT no bean/tabela: converte texto -> int
+            int codigo = Integer.parseInt(txt_Codigo.getText().trim());
+            p.setProCodigo(codigo);
+
             p.setProNome(txt_Nome.getText().trim());
             p.setProDescricao(txt_Descricao.getText().trim());
-            p.setProPrecoVenda(Integer.parseInt(txt_Preco.getText().trim()));
-            p.setProQtdEstoque(Integer.parseInt(txt_Estoque.getText().trim()));
 
-            // Chama o DAO para salvar no banco
+            // Preço: aceita vírgula ou ponto (troca vírgula por ponto)
+            float preco = Float.parseFloat(txt_Preco.getText().trim().replace(',', '.'));
+            p.setProPrecoVenda(preco);
+
+            // Estoque vem do JSpinner (já é Integer)
+            int estoque = (Integer) spn_Estoque.getValue();
+            p.setProQtdEstoque(estoque);
+
+            // --- Persiste usando o DAO ---
             dao.ProdutoDAO dao = new dao.ProdutoDAO();
             dao.inserir(p);
 
             javax.swing.JOptionPane.showMessageDialog(this, "Produto salvo com sucesso!");
 
-            // Atualiza a lista e limpa os campos
+            // Atualiza listagem e limpa formulário
             btn_ListarActionPerformed(null);
             btn_LimparActionPerformed(null);
+
+        } catch (NumberFormatException e) {
+            // Aqui caem erros de parse (código/preço inválidos)
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Verifique CÓDIGO (inteiro) e PREÇO (número). Detalhe: " + e.getMessage());
         } catch (Exception e) {
+            // Qualquer outro erro (ex.: SQL, conexão, etc.)
             javax.swing.JOptionPane.showMessageDialog(this, "Erro ao salvar produto: " + e.getMessage());
         }
     }//GEN-LAST:event_btn_SalvarActionPerformed
@@ -226,10 +259,10 @@ public class TelaProduto extends javax.swing.JFrame {
         // TODO add your handling code here:
         
         txt_Codigo.setText("");
-        txt_Nome.setText("");
+        txt_Nome.setText("");          
         txt_Descricao.setText("");
         txt_Preco.setText("");
-        txt_Estoque.setText("");
+        spn_Estoque.setValue(0);
     }//GEN-LAST:event_btn_LimparActionPerformed
 
     /**
@@ -277,10 +310,10 @@ public class TelaProduto extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JSpinner spn_Estoque;
     private javax.swing.JTable tbl_Produtos;
     private javax.swing.JTextField txt_Codigo;
     private javax.swing.JTextField txt_Descricao;
-    private javax.swing.JTextField txt_Estoque;
     private javax.swing.JTextField txt_Nome;
     private javax.swing.JTextField txt_Preco;
     // End of variables declaration//GEN-END:variables

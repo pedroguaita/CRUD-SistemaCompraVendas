@@ -1,18 +1,18 @@
 package beans;
 
-//ATRIBUTOS
+// ATRIBUTOS DO ITEM DA NOTA
 public class NotaItem {
-    private String notaCodigo;   // PK composta
-    private int itemNumero;      // número do item
-    private String proCodigo;    // código do produto
-    private int quantidade;      // quantidade vendida/comprada
-    private int precoItem;       // preço unitário
+    private int notaCodigo;     // Parte da PK composta 
+    private int itemNumero;     // Parte da PK composta 
+    private int proCodigo;      // Produto 
+    private int quantidade;     // Quantidade 
+    private float precoItem;    // Preço do item 
 
-    //Getters and setters
-    public String getNotaCodigo() { 
-        return notaCodigo; 
+    // Getters e Setters
+    public int getNotaCodigo() { 
+        return notaCodigo;
     }
-    public void setNotaCodigo(String notaCodigo) { 
+    public void setNotaCodigo(int notaCodigo) { 
         this.notaCodigo = notaCodigo; 
     }
 
@@ -23,25 +23,23 @@ public class NotaItem {
         this.itemNumero = itemNumero; 
     }
 
-    public String getProCodigo() { 
+    public int getProCodigo() { 
         return proCodigo; 
     }
-    public void setProCodigo(String proCodigo) { 
+    public void setProCodigo(int proCodigo) { 
         this.proCodigo = proCodigo; 
     }
 
     public int getQuantidade() {
         return quantidade; 
     }
-    public void setQuantidade(int quantidade) { 
+    public void setQuantidade(int quantidade) {
         this.quantidade = quantidade; 
     }
 
-    public int getPrecoItem() { 
+    public float getPrecoItem() { 
         return precoItem; 
     }
-    public void setPrecoItem(int precoItem) { 
-        this.precoItem = precoItem; 
-    }
+    public void setPrecoItem(float precoItem) {
+        this.precoItem = precoItem; }
 }
-

@@ -1,48 +1,46 @@
 package beans;
 
-import java.sql.Date;
-
-//ATRIBUTOS
+// ATRIBUTOS DA NOTA
 public class Nota {
-    private String notaCodigo;   // PK
-    private String notaTipo;     // tipo da nota (ENTRADA/SAIDA)
-    private String cliCodigo;    // codigo do cliente
-    private String forCodigo;    // codigo do fornecedor
-    private Date dataEmissao;    // data da emissão
+    private int notaCodigo;          // PK 
+    private String notaTipo;         // Tipo da nota 
+    private Integer cliCodigo;       // FK cliente 
+    private Integer forCodigo;       // FK fornecedor 
+    private java.sql.Date dataEmissao; // Data de emissão 
 
-    //Getters and setters
-    public String getNotaCodigo() { 
+    // Getters e Setters
+    public int getNotaCodigo() { 
         return notaCodigo; 
     }
-    public void setNotaCodigo(String notaCodigo) { 
+    public void setNotaCodigo(int notaCodigo) { 
         this.notaCodigo = notaCodigo; 
     }
 
     public String getNotaTipo() { 
-        return notaTipo;
+        return notaTipo; 
     }
-    public void setNotaTipo(String notaTipo) {
+    public void setNotaTipo(String notaTipo) { 
         this.notaTipo = notaTipo; 
     }
 
-    public String getCliCodigo() { 
+    public Integer getCliCodigo() { 
         return cliCodigo; 
     }
-    public void setCliCodigo(String cliCodigo) {
+    public void setCliCodigo(Integer cliCodigo) { 
         this.cliCodigo = cliCodigo; 
     }
 
-    public String getForCodigo() { 
+    public Integer getForCodigo() { 
         return forCodigo; 
     }
-    public void setForCodigo(String forCodigo) { 
+    public void setForCodigo(Integer forCodigo) { 
         this.forCodigo = forCodigo; 
     }
 
-    public Date getDataEmissao() { 
+    public java.sql.Date getDataEmissao() { 
         return dataEmissao; 
     }
-    public void setDataEmissao(Date dataEmissao) {
+    public void setDataEmissao(java.sql.Date dataEmissao) { 
         this.dataEmissao = dataEmissao; 
     }
 }

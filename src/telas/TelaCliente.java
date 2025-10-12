@@ -46,13 +46,11 @@ public class TelaCliente extends javax.swing.JFrame {
         jLabel5 = new javax.swing.JLabel();
         txt_Rua = new javax.swing.JTextField();
         jLabel6 = new javax.swing.JLabel();
-        txt_Numero = new javax.swing.JTextField();
         jLabel7 = new javax.swing.JLabel();
         txt_Bairro = new javax.swing.JTextField();
         jLabel8 = new javax.swing.JLabel();
         txt_Cidade = new javax.swing.JTextField();
         jLabel9 = new javax.swing.JLabel();
-        txt_Estado = new javax.swing.JTextField();
         jLabel10 = new javax.swing.JLabel();
         txt_CEP = new javax.swing.JTextField();
         jLabel11 = new javax.swing.JLabel();
@@ -63,6 +61,8 @@ public class TelaCliente extends javax.swing.JFrame {
         btn_Salvar = new javax.swing.JButton();
         btn_Limpar = new javax.swing.JButton();
         btn_Listar = new javax.swing.JButton();
+        spn_Numero = new javax.swing.JSpinner();
+        cmb_Estado = new javax.swing.JComboBox();
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -136,8 +136,6 @@ public class TelaCliente extends javax.swing.JFrame {
         jLabel9.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         jLabel9.setText("ESTADO:");
 
-        txt_Estado.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-
         jLabel10.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         jLabel10.setText("CEP:");
 
@@ -180,6 +178,8 @@ public class TelaCliente extends javax.swing.JFrame {
             }
         });
 
+        cmb_Estado.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "AC", "AL", "AM", "AP", "BA", "CE", "DF", "ES", "GO", "MA", "MG", "MS", "MT", "PA", "PB", "PE", "PI", "PR", "RJ", "RN", "RO", "RR", "RS", "SC", "SE", "SP", "TO" }));
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -210,17 +210,17 @@ public class TelaCliente extends javax.swing.JFrame {
                         .addGap(18, 18, 18)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addGroup(layout.createSequentialGroup()
                                         .addComponent(jLabel6)
                                         .addGap(18, 18, 18)
-                                        .addComponent(txt_Numero, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addGap(27, 27, 27)
+                                        .addComponent(spn_Numero, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(18, 18, 18)
                                         .addComponent(jLabel7))
                                     .addGroup(layout.createSequentialGroup()
                                         .addComponent(jLabel9)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                        .addComponent(txt_Estado)))
+                                        .addGap(18, 18, 18)
+                                        .addComponent(cmb_Estado, javax.swing.GroupLayout.PREFERRED_SIZE, 81, javax.swing.GroupLayout.PREFERRED_SIZE)))
                                 .addGap(18, 18, 18)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                                     .addGroup(layout.createSequentialGroup()
@@ -274,17 +274,17 @@ public class TelaCliente extends javax.swing.JFrame {
                     .addComponent(jLabel5)
                     .addComponent(txt_Rua, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel6)
-                    .addComponent(txt_Numero, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel7)
-                    .addComponent(txt_Bairro, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txt_Bairro, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(spn_Numero, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel8)
                     .addComponent(txt_Cidade, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel9)
-                    .addComponent(txt_Estado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel10)
-                    .addComponent(txt_CEP, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txt_CEP, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cmb_Estado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(24, 24, 24)
                 .addComponent(jLabel11)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -336,10 +336,10 @@ public class TelaCliente extends javax.swing.JFrame {
         txt_CodigoCliente.setText("");
         txt_Nome.setText("");
         txt_Rua.setText("");
-        txt_Numero.setText("");
+        spn_Numero.setValue(0);
         txt_Bairro.setText("");
         txt_Cidade.setText("");
-        txt_Estado.setText("");
+        cmb_Estado.setSelectedIndex(0);
         txt_CEP.setText("");
         txt_Email.setText("");
         txt_Telefone.setText(""); 
@@ -348,33 +348,33 @@ public class TelaCliente extends javax.swing.JFrame {
     private void btn_SalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_SalvarActionPerformed
         // TODO add your handling code here:
         
-        try {
-            // monta o objeto a partir dos campos 
-            Cliente c = new Cliente();
-            c.setCliCodigo(txt_CodigoCliente.getText().trim());
-            c.setCliNome(txt_Nome.getText().trim());
-            c.setCliRua(txt_Rua.getText().trim());
-            c.setCliNumero(txt_Numero.getText().trim());
-            c.setCliBairro(txt_Bairro.getText().trim());
-            c.setCliCidade(txt_Cidade.getText().trim());
-            c.setCliEstado(txt_Estado.getText().trim());
-            c.setCliCep(txt_CEP.getText().trim());
-            c.setCliEmail(txt_Email.getText().trim());   
-            c.setCliTelefone(txt_Telefone.getText().trim());
+            try {
+          // monta o objeto a partir dos campos 
+          Cliente c = new Cliente();
+          c.setCliCodigo(Integer.parseInt(txt_CodigoCliente.getText().trim())); 
+          c.setCliNome(txt_Nome.getText().trim());
+          c.setCliRua(txt_Rua.getText().trim());
+          c.setCliNumero((Integer) spn_Numero.getValue());                    
+          c.setCliBairro(txt_Bairro.getText().trim());
+          c.setCliCidade(txt_Cidade.getText().trim());
+          c.setCliEstado(cmb_Estado.getSelectedItem().toString());
+          c.setCliCep(txt_CEP.getText().trim());
+          c.setCliEmail(txt_Email.getText().trim());
+          c.setCliTelefone(txt_Telefone.getText().trim());
 
-            // chama o DAO para salvar o cliente no banco de dados
-            ClienteDAO dao = new ClienteDAO();
-            dao.inserir(c);
+          // salva
+          ClienteDAO dao = new ClienteDAO();
+          dao.inserir(c);
 
-            JOptionPane.showMessageDialog(this, "Cliente salvo com sucesso!");
+          JOptionPane.showMessageDialog(this, "Cliente salvo com sucesso!");
+          btn_ListarActionPerformed(null);
+          btn_LimparActionPerformed(null);
 
-            // atualiza a lista e limpa
-            btn_ListarActionPerformed(null);
-            btn_LimparActionPerformed(null);
-
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(this, "Erro ao salvar cliente: " + e.getMessage());
-        }
+      } catch (NumberFormatException e) {
+          JOptionPane.showMessageDialog(this, "Código/Número inválido. Use apenas números.");
+      } catch (Exception e) {
+          JOptionPane.showMessageDialog(this, "Erro ao salvar cliente: " + e.getMessage());
+      }
     }//GEN-LAST:event_btn_SalvarActionPerformed
 
     /**
@@ -415,6 +415,7 @@ public class TelaCliente extends javax.swing.JFrame {
     private javax.swing.JButton btn_Limpar;
     private javax.swing.JButton btn_Listar;
     private javax.swing.JButton btn_Salvar;
+    private javax.swing.JComboBox cmb_Estado;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
@@ -431,15 +432,14 @@ public class TelaCliente extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTable jTable1;
+    private javax.swing.JSpinner spn_Numero;
     private javax.swing.JTable tbl_Clientes;
     private javax.swing.JTextField txt_Bairro;
     private javax.swing.JTextField txt_CEP;
     private javax.swing.JTextField txt_Cidade;
     private javax.swing.JTextField txt_CodigoCliente;
     private javax.swing.JTextField txt_Email;
-    private javax.swing.JTextField txt_Estado;
     private javax.swing.JTextField txt_Nome;
-    private javax.swing.JTextField txt_Numero;
     private javax.swing.JTextField txt_Rua;
     private javax.swing.JTextField txt_Telefone;
     // End of variables declaration//GEN-END:variables
