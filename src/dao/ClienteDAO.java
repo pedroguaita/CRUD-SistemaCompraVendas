@@ -1,18 +1,20 @@
-package dao;                    // Pacote onde ficam as classes de acesso a dados (DAO)
+package dao;                    
 
-import beans.Cliente;           // Entidade Cliente
-import conexao.Conexao;         // Classe responsável por abrir conexão com o banco
-import java.sql.*;              // JDBC
+import beans.Cliente;           
+import conexao.Conexao;         
+import java.sql.*;              // JDBC (Java Database Connectivity.) API padrão do Java para conectar, enviar comandos SQL e ler dados de bancos
 import java.util.ArrayList;     // Implementação de List
 import java.util.List;          // Interface List
 
 public class ClienteDAO {
 
-    private final Connection conn; // Conexão ativa com o banco
+    private Conexao conexao;          // instância da classe de conexão
+    private Connection conn;          // Conexão ativa com o banco
 
     public ClienteDAO() {
-        // Ao criar o DAO, já obtemos uma Connection pronta para uso
-        this.conn = new Conexao().getConexao();
+        //criar o DAO, Connection pronta para uso
+        this.conexao = new Conexao();
+        this.conn    = this.conexao.getConexao();
     }
 
     /**
@@ -26,8 +28,8 @@ public class ClienteDAO {
             "cli_bairro, cli_cidade, cli_estado, cli_cep, cli_email, cli_telefone" +
             ") VALUES (?,?,?,?,?,?,?,?,?,?)";
 
-        // try-with-resources fecha o PreparedStatement automaticamente
-        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+        try {
+            PreparedStatement stmt = this.conn.prepareStatement(sql);
 
             stmt.setInt(1,  c.getCliCodigo());      // PK (INT)
             stmt.setString(2, c.getCliNome());      // Nome
@@ -40,7 +42,6 @@ public class ClienteDAO {
             stmt.setString(9, c.getCliEmail());     // E-mail
             stmt.setString(10, c.getCliTelefone()); // Telefone
 
-            // DML: prefira executeUpdate
             stmt.executeUpdate();
 
         } catch (Exception e) {
@@ -59,16 +60,16 @@ public class ClienteDAO {
             "cli_bairro, cli_cidade, cli_estado, cli_cep, cli_email, cli_telefone " +
             "FROM cliente ORDER BY cli_codigo";
 
-        // stmt e rs serão fechados automaticamente
-        try (PreparedStatement stmt = conn.prepareStatement(sql);
-             ResultSet rs = stmt.executeQuery()) {
+        try {
+            PreparedStatement stmt = this.conn.prepareStatement(sql);
+            ResultSet rs = stmt.executeQuery();
 
             while (rs.next()) {
                 Cliente c = new Cliente();
-                c.setCliCodigo(rs.getInt("cli_codigo"));   // INT -> bean int
+                c.setCliCodigo(rs.getInt("cli_codigo"));   
                 c.setCliNome(rs.getString("cli_nome"));
                 c.setCliRua(rs.getString("cli_rua"));
-                c.setCliNumero(rs.getInt("cli_numero"));   // INT -> bean int
+                c.setCliNumero(rs.getInt("cli_numero"));   
                 c.setCliBairro(rs.getString("cli_bairro"));
                 c.setCliCidade(rs.getString("cli_cidade"));
                 c.setCliEstado(rs.getString("cli_estado"));

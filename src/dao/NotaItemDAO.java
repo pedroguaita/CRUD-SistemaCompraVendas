@@ -6,16 +6,15 @@ import conexao.Conexao;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 
-/**
- * DAO apenas para operações sobre "nota_item"
- * (útil quando quiser tratar itens isoladamente).
- */
+
 public class NotaItemDAO {
 
+    private Conexao conexao;
     private final Connection conn; // Connection ativa
 
     public NotaItemDAO() {
-        this.conn = new Conexao().getConexao();
+        this.conexao = new Conexao();
+        this.conn = this.conexao.getConexao();
     }
 
     /**
@@ -26,7 +25,8 @@ public class NotaItemDAO {
             "INSERT INTO nota_item (nota_codigo, item_numero, pro_codigo, quantidade, preco_item) " +
             "VALUES (?,?,?,?,?)";
 
-        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+        try {
+            PreparedStatement stmt = this.conn.prepareStatement(sql);
 
             stmt.setInt(1, it.getNotaCodigo());
             stmt.setInt(2, it.getItemNumero());
@@ -50,7 +50,8 @@ public class NotaItemDAO {
         final String sql =
             "DELETE FROM nota_item WHERE nota_codigo = ? AND item_numero = ?";
 
-        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+        try {
+            PreparedStatement stmt = this.conn.prepareStatement(sql);
 
             stmt.setInt(1, notaCodigo);
             stmt.setInt(2, itemNumero);
@@ -71,7 +72,8 @@ public class NotaItemDAO {
         final String sql =
             "UPDATE nota_item SET quantidade = ? WHERE nota_codigo = ? AND item_numero = ?";
 
-        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+        try {
+            PreparedStatement stmt = this.conn.prepareStatement(sql);
 
             stmt.setInt(1, novaQtd);
             stmt.setInt(2, notaCodigo);

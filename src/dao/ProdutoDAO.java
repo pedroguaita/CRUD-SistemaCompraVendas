@@ -9,15 +9,17 @@ import java.util.List;
 
 /**
  * DAO de Produto
- * Responsável por salvar e listar produtos no banco (MySQL).
+ * Responsável por salvar e listar produtos no banco.
  */
 public class ProdutoDAO {
 
+    private Conexao conexao;
     private final Connection conn; // Conexão JDBC ativa
 
     public ProdutoDAO() {
         // Abre a conexão imediatamente ao criar o DAO
-        this.conn = new Conexao().getConexao();
+        this.conexao = new Conexao();
+        this.conn = this.conexao.getConexao();
     }
 
     /**
@@ -27,27 +29,23 @@ public class ProdutoDAO {
      *  pro_preco_venda(FLOAT/DECIMAL), pro_qtd_estoque(INT)
      */
     public void inserir(Produto p) {
-        // SQL com placeholders (?) na mesma ordem dos campos
         final String sql =
             "INSERT INTO produto " +
             "(pro_codigo, pro_nome, pro_descricao, pro_preco_venda, pro_qtd_estoque) " +
             "VALUES (?,?,?,?,?)";
 
-        // try-with-resources fecha o PreparedStatement sozinho
-        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+        try {
+            PreparedStatement stmt = this.conn.prepareStatement(sql);
 
-            // Vincula cada parâmetro ao respectivo tipo/posição
-            stmt.setInt(1,   p.getProCodigo());      // INT (agora já é int no bean)
-            stmt.setString(2, p.getProNome());       // VARCHAR
-            stmt.setString(3, p.getProDescricao());  // VARCHAR
-            stmt.setFloat(4,  p.getProPrecoVenda()); // FLOAT/DECIMAL
-            stmt.setInt(5,    p.getProQtdEstoque()); // INT
+            stmt.setInt(1,   p.getProCodigo());
+            stmt.setString(2, p.getProNome());
+            stmt.setString(3, p.getProDescricao());
+            stmt.setFloat(4,  p.getProPrecoVenda());
+            stmt.setInt(5,    p.getProQtdEstoque());
 
-            // Executa o INSERT (use executeUpdate para DML)
             stmt.executeUpdate();
 
         } catch (Exception ex) {
-            // Loga o erro no console (você pode trocar por JOptionPane, logger, etc.)
             System.out.println("Erro ao inserir produto: " + ex.getMessage());
         }
     }
@@ -62,18 +60,17 @@ public class ProdutoDAO {
             "SELECT pro_codigo, pro_nome, pro_descricao, pro_preco_venda, pro_qtd_estoque " +
             "FROM produto ORDER BY pro_codigo";
 
-        // Abre o statement e o resultset no try-with-resources
-        try (PreparedStatement stmt = conn.prepareStatement(sql);
-             ResultSet rs = stmt.executeQuery()) {
+        try {
+            PreparedStatement stmt = this.conn.prepareStatement(sql);
+            ResultSet rs = stmt.executeQuery();
 
-            // Converte cada linha do ResultSet em um Produto
             while (rs.next()) {
                 Produto p = new Produto();
-                p.setProCodigo(rs.getInt("pro_codigo"));             // INT -> int
-                p.setProNome(rs.getString("pro_nome"));              // VARCHAR
-                p.setProDescricao(rs.getString("pro_descricao"));    // VARCHAR
-                p.setProPrecoVenda(rs.getFloat("pro_preco_venda"));  // FLOAT/DECIMAL
-                p.setProQtdEstoque(rs.getInt("pro_qtd_estoque"));    // INT
+                p.setProCodigo(rs.getInt("pro_codigo"));
+                p.setProNome(rs.getString("pro_nome"));
+                p.setProDescricao(rs.getString("pro_descricao"));
+                p.setProPrecoVenda(rs.getFloat("pro_preco_venda"));
+                p.setProQtdEstoque(rs.getInt("pro_qtd_estoque"));
 
                 lista.add(p);
             }

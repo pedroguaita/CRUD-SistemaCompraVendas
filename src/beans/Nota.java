@@ -6,7 +6,7 @@ public class Nota {
     private String notaTipo;         // Tipo da nota 
     private Integer cliCodigo;       // FK cliente 
     private Integer forCodigo;       // FK fornecedor 
-    private java.sql.Date dataEmissao; // Data de emissão 
+    private java.sql.Date dataEmissao; // Data de emissão ->conversao de string para data
 
     // Getters e Setters
     public int getNotaCodigo() { 

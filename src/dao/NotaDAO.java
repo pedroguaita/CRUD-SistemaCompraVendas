@@ -10,49 +10,45 @@ import java.sql.Types;
 import java.util.List;
 
 /**
- * DAO de Nota (cabeçalho) e cadastro de Itens (em batch).
+ * DAO de Nota e cadastro de Itens 
  * Usado pelas telas de Nota de Entrada/Saída.
  */
 public class NotaDAO {
 
+    private Conexao conexao;
     private final Connection conn; // Connection ativa
 
     public NotaDAO() {
-        this.conn = new Conexao().getConexao();
+        this.conexao = new Conexao();
+        this.conn = this.conexao.getConexao();
     }
 
     /**
      * Insere a nota (cabeçalho) na tabela "nota".
-     * cli_codigo e for_codigo podem ser NULL dependendo do tipo (E/S).
      */
     public void inserirNota(Nota n) {
         final String sql =
             "INSERT INTO nota (nota_codigo, nota_tipo, cli_codigo, for_codigo, data_emissao) " +
             "VALUES (?,?,?,?,?)";
 
-        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+        try {
+            PreparedStatement stmt = this.conn.prepareStatement(sql);
 
-            // 1) PK
             stmt.setInt(1, n.getNotaCodigo());
-
-            // 2) Tipo (ex.: 'E' entrada, 'S' saída)
             stmt.setString(2, n.getNotaTipo());
 
-            // 3) Cliente (pode ser nulo)
             if (n.getCliCodigo() == null) {
                 stmt.setNull(3, Types.INTEGER);
             } else {
                 stmt.setInt(3, n.getCliCodigo());
             }
 
-            // 4) Fornecedor (pode ser nulo)
             if (n.getForCodigo() == null) {
                 stmt.setNull(4, Types.INTEGER);
             } else {
                 stmt.setInt(4, n.getForCodigo());
             }
 
-            // 5) Data (java.sql.Date)
             stmt.setDate(5, n.getDataEmissao());
 
             stmt.executeUpdate();
@@ -64,18 +60,15 @@ public class NotaDAO {
         }
     }
 
-    /**
-     * Insere vários itens de uma vez (batch).
-     * Melhora performance quando a nota tem muitos itens.
-     */
+   
     public void inserirItens(List<NotaItem> itens) {
         final String sql =
             "INSERT INTO nota_item (nota_codigo, item_numero, pro_codigo, quantidade, preco_item) " +
             "VALUES (?,?,?,?,?)";
 
-        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+        try {
+            PreparedStatement stmt = this.conn.prepareStatement(sql);
 
-            // Para cada item, parametrize e adicione ao batch
             for (NotaItem it : itens) {
                 stmt.setInt(1, it.getNotaCodigo());
                 stmt.setInt(2, it.getItemNumero());
@@ -85,7 +78,6 @@ public class NotaDAO {
                 stmt.addBatch();
             }
 
-            // Envia todos de uma vez
             stmt.executeBatch();
 
             System.out.println("Itens inseridos com sucesso!");
@@ -95,15 +87,14 @@ public class NotaDAO {
         }
     }
 
-    /**
-     * Atalho para inserir um único item (quando não se usa batch).
-     */
+  
     public void inserirItem(NotaItem it) {
         final String sql =
             "INSERT INTO nota_item (nota_codigo, item_numero, pro_codigo, quantidade, preco_item) " +
             "VALUES (?,?,?,?,?)";
 
-        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+        try {
+            PreparedStatement stmt = this.conn.prepareStatement(sql);
 
             stmt.setInt(1, it.getNotaCodigo());
             stmt.setInt(2, it.getItemNumero());

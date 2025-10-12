@@ -15,10 +15,12 @@ import java.util.List;
  */
 public class FornecedorDAO {
 
+    private Conexao conexao;
     private final Connection conn; // Connection ativa
 
     public FornecedorDAO() {
-        this.conn = new Conexao().getConexao();
+        this.conexao = new Conexao();
+        this.conn = this.conexao.getConexao();
     }
 
     /**
@@ -32,7 +34,8 @@ public class FornecedorDAO {
             " for_estado, for_cep, for_email, for_telefone" +
             ") VALUES (?,?,?,?,?,?,?,?,?,?,?,?)";
 
-        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+        try {
+            PreparedStatement stmt = this.conn.prepareStatement(sql);
 
             // Bind dos valores
             stmt.setInt(1,    f.getForCodigo());
@@ -67,8 +70,9 @@ public class FornecedorDAO {
             "       for_estado, for_cep, for_email, for_telefone " +
             "FROM fornecedor ORDER BY for_codigo";
 
-        try (PreparedStatement stmt = conn.prepareStatement(sql);
-             ResultSet rs = stmt.executeQuery()) {
+        try {
+            PreparedStatement stmt = this.conn.prepareStatement(sql);
+            ResultSet rs = stmt.executeQuery();
 
             while (rs.next()) {
                 Fornecedor f = new Fornecedor();

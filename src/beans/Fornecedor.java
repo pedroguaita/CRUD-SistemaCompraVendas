@@ -2,7 +2,7 @@ package beans;
 
 // ATRIBUTOS
 public class Fornecedor {
-    private int    forCodigo;    // P
+    private int    forCodigo;    // PK
     private String forNome;      // nome
     private String forNomeFant;  // nome fantasia
     private String forCnpj;      // CNPJ
