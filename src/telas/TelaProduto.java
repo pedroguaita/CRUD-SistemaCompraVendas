@@ -1,6 +1,9 @@
 
 package telas;
 
+import beans.Produto;
+import dao.ProdutoDAO;
+
 public class TelaProduto extends javax.swing.JFrame {
 
     /**
@@ -10,7 +13,14 @@ public class TelaProduto extends javax.swing.JFrame {
         initComponents();
          spn_Estoque.setModel(new javax.swing.SpinnerNumberModel(0, 0, Integer.MAX_VALUE, 1));
     }
-
+    
+        private void limparFormulario() {
+            txt_Codigo.setText("");
+            txt_Nome.setText("");
+            txt_Descricao.setText("");
+            txt_Preco.setText("");
+            spn_Estoque.setValue(0);
+        }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -60,11 +70,11 @@ public class TelaProduto extends javax.swing.JFrame {
                 {null, null, null, null, null}
             },
             new String [] {
-                "CÓDIGO", "NOME", "DESCRIÇÃO", "PREÇO", "ESTOUE"
+                "CÓDIGO", "NOME", "DESCRIÇÃO", "PREÇO", "ESTOQUE"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, true
+                false, false, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
@@ -203,66 +213,31 @@ public class TelaProduto extends javax.swing.JFrame {
 
     private void btn_SalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_SalvarActionPerformed
         // TODO add your handling code here:
+        
+        Produto p = new Produto();
+        p.setProCodigo(Integer.parseInt(txt_Codigo.getText().trim()));
+        p.setProNome(txt_Nome.getText().trim());
+        p.setProDescricao(txt_Descricao.getText().trim());
+        p.setProPrecoVenda(Float.parseFloat(txt_Preco.getText().trim().replace(',', '.')));
+        p.setProQtdEstoque((Integer) spn_Estoque.getValue());
 
-                try {
-            // --- Validações básicas de campos obrigatórios ---
-            if (txt_Codigo.getText().trim().isEmpty()) {
-                javax.swing.JOptionPane.showMessageDialog(this, "Informe o CÓDIGO (inteiro).");
-                txt_Codigo.requestFocus();
-                return;
-            }
-            if (txt_Nome.getText().trim().isEmpty()) {
-                javax.swing.JOptionPane.showMessageDialog(this, "Informe o NOME.");
-                txt_Nome.requestFocus();
-                return;
-            }
-
-            // --- Monta o bean Produto a partir da tela ---
-            beans.Produto p = new beans.Produto();
-
-            // Código agora é INT no bean/tabela: converte texto -> int
-            int codigo = Integer.parseInt(txt_Codigo.getText().trim());
-            p.setProCodigo(codigo);
-
-            p.setProNome(txt_Nome.getText().trim());
-            p.setProDescricao(txt_Descricao.getText().trim());
-
-            // Preço: aceita vírgula ou ponto (troca vírgula por ponto)
-            float preco = Float.parseFloat(txt_Preco.getText().trim().replace(',', '.'));
-            p.setProPrecoVenda(preco);
-
-            // Estoque vem do JSpinner (já é Integer)
-            int estoque = (Integer) spn_Estoque.getValue();
-            p.setProQtdEstoque(estoque);
-
-            // --- Persiste usando o DAO ---
-            dao.ProdutoDAO dao = new dao.ProdutoDAO();
-            dao.inserir(p);
-
-            javax.swing.JOptionPane.showMessageDialog(this, "Produto salvo com sucesso!");
-
-            // Atualiza listagem e limpa formulário
-            btn_ListarActionPerformed(null);
-            btn_LimparActionPerformed(null);
-
-        } catch (NumberFormatException e) {
-            // Aqui caem erros de parse (código/preço inválidos)
-            javax.swing.JOptionPane.showMessageDialog(this,
-                "Verifique CÓDIGO (inteiro) e PREÇO (número). Detalhe: " + e.getMessage());
-        } catch (Exception e) {
-            // Qualquer outro erro (ex.: SQL, conexão, etc.)
-            javax.swing.JOptionPane.showMessageDialog(this, "Erro ao salvar produto: " + e.getMessage());
-        }
+        new ProdutoDAO().inserir(p);  
+        btn_ListarActionPerformed(null); 
+        limparFormulario(); 
     }//GEN-LAST:event_btn_SalvarActionPerformed
 
     private void btn_LimparActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_LimparActionPerformed
         // TODO add your handling code here:
         
+        /*
         txt_Codigo.setText("");
         txt_Nome.setText("");          
         txt_Descricao.setText("");
         txt_Preco.setText("");
         spn_Estoque.setValue(0);
+        */
+        
+        limparFormulario();
     }//GEN-LAST:event_btn_LimparActionPerformed
 
     /**

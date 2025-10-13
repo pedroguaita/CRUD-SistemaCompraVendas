@@ -5,6 +5,9 @@
  */
 package telas;
 
+import beans.Fornecedor;
+import dao.FornecedorDAO;
+
 /**
  *
  * @author pedro
@@ -17,7 +20,23 @@ public class TelaFornecedor extends javax.swing.JFrame {
     public TelaFornecedor() {
         initComponents();
     }
+    
+    private void limparFormulario(){
+        txt_Codigo.setText("");
+        txt_Nome.setText("");
+        txt_NomeFantasia.setText("");
+        txt_CNPJ.setText("");
 
+        txt_Rua.setText("");
+        spn_Numero.setValue(0);
+        txt_bairro.setText("");
+        txt_Cidade.setText("");
+        cmb_Estado.setSelectedIndex(0);
+        txt_CEP.setText("");
+        txt_Email.setText("");
+        txt_Telefone.setText("");
+    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -300,7 +319,7 @@ public class TelaFornecedor extends javax.swing.JFrame {
     private void btn_LimparActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_LimparActionPerformed
         // TODO add your handling code here:
         
-        // limpa todos os campos do formulário
+        /*limpa todos os campos do formulário
         txt_Codigo.setText("");
         txt_Nome.setText("");
         txt_NomeFantasia.setText("");
@@ -313,7 +332,9 @@ public class TelaFornecedor extends javax.swing.JFrame {
         txt_CEP.setText("");
         txt_Email.setText("");
         txt_Telefone.setText("");
-
+        */
+        
+        limparFormulario();
     }//GEN-LAST:event_btn_LimparActionPerformed
 
     private void btn_ListarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_ListarActionPerformed
@@ -325,7 +346,7 @@ public class TelaFornecedor extends javax.swing.JFrame {
                    (javax.swing.table.DefaultTableModel) tbl_Fornecedores.getModel();
            model.setRowCount(0);
 
-           for (beans.Fornecedor f : lista) {
+           for (Fornecedor f : lista) {
                model.addRow(new Object[]{
                    f.getForCodigo(),
                    f.getForNome(),
@@ -347,8 +368,8 @@ public class TelaFornecedor extends javax.swing.JFrame {
 
     private void btn_SalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_SalvarActionPerformed
         // TODO add your handling code here:
-            try {
-           beans.Fornecedor f = new beans.Fornecedor();
+          
+           Fornecedor f = new Fornecedor();
 
            f.setForCodigo(Integer.parseInt(txt_Codigo.getText().trim())); 
            f.setForNome(txt_Nome.getText().trim());
@@ -363,18 +384,10 @@ public class TelaFornecedor extends javax.swing.JFrame {
            f.setForEmail(txt_Email.getText().trim());
            f.setForTelefone(txt_Telefone.getText().trim());
 
-           dao.FornecedorDAO dao = new dao.FornecedorDAO();
-           dao.inserir(f);
+           FornecedorDAO fdao = new FornecedorDAO();
+           fdao.inserir(f);
 
-           javax.swing.JOptionPane.showMessageDialog(this, "Fornecedor salvo com sucesso!");
-           btn_ListarActionPerformed(null);
-           btn_LimparActionPerformed(null);
-
-       } catch (NumberFormatException e) {
-           javax.swing.JOptionPane.showMessageDialog(this, "Código/Número inválido. Use apenas números.");
-       } catch (Exception e) {
-           javax.swing.JOptionPane.showMessageDialog(this, "Erro ao salvar fornecedor: " + e.getMessage());
-       }
+           limparFormulario();
     }//GEN-LAST:event_btn_SalvarActionPerformed
 
     /**

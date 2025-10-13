@@ -23,7 +23,19 @@ public class TelaCliente extends javax.swing.JFrame {
     public TelaCliente() {
         initComponents();
     }
-
+    
+    private void limparFormulario() {
+    txt_CodigoCliente.setText("");
+    txt_Nome.setText("");
+    txt_Rua.setText("");
+    spn_Numero.setValue(0);
+    txt_Bairro.setText("");
+    txt_Cidade.setText("");
+    cmb_Estado.setSelectedIndex(0);
+    txt_CEP.setText("");
+    txt_Email.setText("");
+    txt_Telefone.setText("");
+}
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -305,34 +317,36 @@ public class TelaCliente extends javax.swing.JFrame {
         // TODO add your handling code here:
         
         try {
-        ClienteDAO dao = new ClienteDAO();  // cria o objeto que acessa o banco
-        List<Cliente> lista = dao.listar(); //busca todos os clientes cadastrados
-        DefaultTableModel model = (DefaultTableModel) tbl_Clientes.getModel();
-        model.setRowCount(0); // limpa a tabela antes de listar novamente
+            ClienteDAO dao = new ClienteDAO();  // cria o objeto que acessa o banco
+            List<Cliente> lista = dao.listar(); //busca todos os clientes cadastrados
+            DefaultTableModel model = (DefaultTableModel) tbl_Clientes.getModel();
+            model.setRowCount(0); // limpa a tabela antes de listar novamente
 
-        // percorre a lista e adiciona cada cliente como uma linha na tabela
-        for (Cliente c : lista) {
-            model.addRow(new Object[]{
-                c.getCliCodigo(),
-                c.getCliNome(),
-                c.getCliRua(),
-                c.getCliNumero(),
-                c.getCliBairro(),
-                c.getCliCidade(),
-                c.getCliEstado(),
-                c.getCliCep(),
-                c.getCliEmail(),
-                c.getCliTelefone()
-            });
+            // percorre a lista e adiciona cada cliente como uma linha na tabela
+            for (Cliente c : lista) {
+                model.addRow(new Object[]{
+                    c.getCliCodigo(),
+                    c.getCliNome(),
+                    c.getCliRua(),
+                    c.getCliNumero(),
+                    c.getCliBairro(),
+                    c.getCliCidade(),
+                    c.getCliEstado(),
+                    c.getCliCep(),
+                    c.getCliEmail(),
+                    c.getCliTelefone()
+                });
+            }
+        } 
+        catch (Exception e) {
+            JOptionPane.showMessageDialog(null, "Erro ao listar clientes: " + e.getMessage());
         }
-    } catch (Exception e) {
-        JOptionPane.showMessageDialog(null, "Erro ao listar clientes: " + e.getMessage());
-    }
     }//GEN-LAST:event_btn_ListarActionPerformed
 
     private void btn_LimparActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_LimparActionPerformed
         // TODO add your handling code here:
         
+        /*
         txt_CodigoCliente.setText("");
         txt_Nome.setText("");
         txt_Rua.setText("");
@@ -343,13 +357,14 @@ public class TelaCliente extends javax.swing.JFrame {
         txt_CEP.setText("");
         txt_Email.setText("");
         txt_Telefone.setText(""); 
+        */
+        
+        limparFormulario();
     }//GEN-LAST:event_btn_LimparActionPerformed
 
     private void btn_SalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_SalvarActionPerformed
         // TODO add your handling code here:
         
-            try {
-          // monta o objeto a partir dos campos 
           Cliente c = new Cliente();
           c.setCliCodigo(Integer.parseInt(txt_CodigoCliente.getText().trim())); 
           c.setCliNome(txt_Nome.getText().trim());
@@ -363,18 +378,10 @@ public class TelaCliente extends javax.swing.JFrame {
           c.setCliTelefone(txt_Telefone.getText().trim());
 
           // salva
-          ClienteDAO dao = new ClienteDAO();
-          dao.inserir(c);
-
-          JOptionPane.showMessageDialog(this, "Cliente salvo com sucesso!");
-          btn_ListarActionPerformed(null);
-          btn_LimparActionPerformed(null);
-
-      } catch (NumberFormatException e) {
-          JOptionPane.showMessageDialog(this, "Código/Número inválido. Use apenas números.");
-      } catch (Exception e) {
-          JOptionPane.showMessageDialog(this, "Erro ao salvar cliente: " + e.getMessage());
-      }
+          ClienteDAO cdao = new ClienteDAO();
+          cdao.inserir(c);
+          
+          limparFormulario();
     }//GEN-LAST:event_btn_SalvarActionPerformed
 
     /**

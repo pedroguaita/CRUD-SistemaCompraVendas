@@ -1,13 +1,13 @@
-package dao;
+package dao;                         
 
-import beans.Fornecedor;
-import conexao.Conexao;
+import beans.Fornecedor;           
+import conexao.Conexao;             
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.util.ArrayList;
-import java.util.List;
+import java.sql.Connection;         // conexão JDBC
+import java.sql.PreparedStatement;  // comando SQL pré-compilado
+import java.sql.ResultSet;          // resultado de SELECT
+import java.util.ArrayList;         // Lista concreta
+import java.util.List;              // Interface de lista
 
 /**
  * DAO de Fornecedor
@@ -15,67 +15,79 @@ import java.util.List;
  */
 public class FornecedorDAO {
 
-    private Conexao conexao;
-    private final Connection conn; // Connection ativa
+   
+    private Conexao conexao;              
+    // Conexão JDBC ativa que será usada pelos métodos do DAO
+    private final Connection conn;       
 
-    public FornecedorDAO() {
-        this.conexao = new Conexao();
-        this.conn = this.conexao.getConexao();
+    public FornecedorDAO() {              
+        
+        this.conexao = new Conexao();         // cria Conexao
+        this.conn = this.conexao.getConexao(); // pega a Connection pronta
     }
 
     /**
      * Insere um fornecedor.
      */
-    public void inserir(Fornecedor f) {
+    public void inserir(Fornecedor f) {   // grava um fornecedor no banco
+        // SQL com placeholders (?) na mesma ordem das colunas
         final String sql =
             "INSERT INTO fornecedor (" +
             " for_codigo, for_nome, for_nome_fant, for_cnpj, " +
             " for_rua, for_numero, for_bairro, for_cidade, " +
             " for_estado, for_cep, for_email, for_telefone" +
-            ") VALUES (?,?,?,?,?,?,?,?,?,?,?,?)";
+            ") VALUES (?,?,?,?,?,?,?,?,?,?,?,?)"; // 12 valores
 
         try {
-            PreparedStatement stmt = this.conn.prepareStatement(sql);
+            // Prepara o comando para evitar SQL injection e permitir bind de parâmetros
+            PreparedStatement stmt = this.conn.prepareStatement(sql); // prepara o INSERT
 
-            // Bind dos valores
-            stmt.setInt(1,    f.getForCodigo());
-            stmt.setString(2, f.getForNome());
-            stmt.setString(3, f.getForNomeFant());
-            stmt.setString(4, f.getForCnpj());
-            stmt.setString(5, f.getForRua());
-            stmt.setInt(6,    f.getForNumero());
-            stmt.setString(7, f.getForBairro());
-            stmt.setString(8, f.getForCidade());
-            stmt.setString(9, f.getForEstado());
-            stmt.setString(10, f.getForCep());
-            stmt.setString(11, f.getForEmail());
-            stmt.setString(12, f.getForTelefone());
+            // Preenche cada ? do SQL com o valor do bean (na ordem!)
+            stmt.setInt(1,    f.getForCodigo());   
+            stmt.setString(2, f.getForNome());     
+            stmt.setString(3, f.getForNomeFant()); 
+            stmt.setString(4, f.getForCnpj());   
+            stmt.setString(5, f.getForRua());      
+            stmt.setInt(6,    f.getForNumero());  
+            stmt.setString(7, f.getForBairro());   
+            stmt.setString(8, f.getForCidade());  
+            stmt.setString(9, f.getForEstado());   
+            stmt.setString(10, f.getForCep());     
+            stmt.setString(11, f.getForEmail());   
+            stmt.setString(12, f.getForTelefone()); 
 
-            stmt.executeUpdate();
+            
+            stmt.execute();                        // executa o INSERT
 
-        } catch (Exception ex) {
+        } catch (Exception ex) {                   // se der erro
+            // Em caso de erro (SQL, conexão, etc.), log simples no console
             System.out.println("Erro ao inserir fornecedor: " + ex.getMessage());
         }
     }
 
     /**
      * Lista todos os fornecedores.
+     * @return 
      */
-    public List<Fornecedor> listar() {
-        List<Fornecedor> lista = new ArrayList<>();
+    public List<Fornecedor> listar() {             // lê todos os fornecedores
+        // Lista que será retornada preenchida com os fornecedores do banco
+        List<Fornecedor> lista = new ArrayList<>(); // começa vazia
 
+        // SELECT das colunas a serem exibir, ordenando por código
         final String sql =
             "SELECT for_codigo, for_nome, for_nome_fant, for_cnpj, " +
             "       for_rua, for_numero, for_bairro, for_cidade, " +
             "       for_estado, for_cep, for_email, for_telefone " +
-            "FROM fornecedor ORDER BY for_codigo";
+            "FROM fornecedor ORDER BY for_codigo"; // ordena pelo código
 
         try {
-            PreparedStatement stmt = this.conn.prepareStatement(sql);
-            ResultSet rs = stmt.executeQuery();
+            // Prepara e executa o SELECT; o resultado vem no ResultSet (uma “tabela” em memória)
+            PreparedStatement stmt = this.conn.prepareStatement(sql); // prepara
+            ResultSet rs = stmt.executeQuery();                       // executa
 
-            while (rs.next()) {
-                Fornecedor f = new Fornecedor();
+            // Percorre cada linha do ResultSet e mapeia para um bean Fornecedor
+            while (rs.next()) {                   
+                Fornecedor f = new Fornecedor();    
 
                 f.setForCodigo(rs.getInt("for_codigo"));
                 f.setForNome(rs.getString("for_nome"));
@@ -90,13 +102,16 @@ public class FornecedorDAO {
                 f.setForEmail(rs.getString("for_email"));
                 f.setForTelefone(rs.getString("for_telefone"));
 
-                lista.add(f);
+                // Adiciona o bean preenchido à lista de retorno
+                lista.add(f);                       // guarda na lista
             }
 
-        } catch (Exception e) {
+        } catch (Exception e) {                     // erro de SQL/conexão/etc
+            // Tratativa simples de erro
             System.out.println("Erro ao listar fornecedores: " + e.getMessage());
         }
 
-        return lista;
+        // Devolve a lista (vazia se não encontrou registros ou ocorreu erro)
+        return lista;                               // retorna a lista final
     }
 }
