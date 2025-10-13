@@ -371,18 +371,18 @@ public class TelaFornecedor extends javax.swing.JFrame {
           
            Fornecedor f = new Fornecedor();
 
-           f.setForCodigo(Integer.parseInt(txt_Codigo.getText().trim())); 
-           f.setForNome(txt_Nome.getText().trim());
-           f.setForNomeFant(txt_NomeFantasia.getText().trim());
-           f.setForCnpj(txt_CNPJ.getText().trim());
-           f.setForRua(txt_Rua.getText().trim());
+           f.setForCodigo(Integer.parseInt(txt_Codigo.getText())); 
+           f.setForNome(txt_Nome.getText());
+           f.setForNomeFant(txt_NomeFantasia.getText());
+           f.setForCnpj(txt_CNPJ.getText());
+           f.setForRua(txt_Rua.getText());
            f.setForNumero((Integer) spn_Numero.getValue());              
-           f.setForBairro(txt_bairro.getText().trim());
-           f.setForCidade(txt_Cidade.getText().trim());
+           f.setForBairro(txt_bairro.getText());
+           f.setForCidade(txt_Cidade.getText());
            f.setForEstado(cmb_Estado.getSelectedItem().toString());
-           f.setForCep(txt_CEP.getText().trim());                       
-           f.setForEmail(txt_Email.getText().trim());
-           f.setForTelefone(txt_Telefone.getText().trim());
+           f.setForCep(txt_CEP.getText());                       
+           f.setForEmail(txt_Email.getText());
+           f.setForTelefone(txt_Telefone.getText());
 
            FornecedorDAO fdao = new FornecedorDAO();
            fdao.inserir(f);

@@ -318,7 +318,8 @@ public class TelaCliente extends javax.swing.JFrame {
         
         try {
             ClienteDAO dao = new ClienteDAO();  // cria o objeto que acessa o banco
-            List<Cliente> lista = dao.listar(); //busca todos os clientes cadastrados
+            List<Cliente> lista = dao.listar(); //busca todos os clientes cadastrados 
+   
             DefaultTableModel model = (DefaultTableModel) tbl_Clientes.getModel();
             model.setRowCount(0); // limpa a tabela antes de listar novamente
 
@@ -366,16 +367,16 @@ public class TelaCliente extends javax.swing.JFrame {
         // TODO add your handling code here:
         
           Cliente c = new Cliente();
-          c.setCliCodigo(Integer.parseInt(txt_CodigoCliente.getText().trim())); 
-          c.setCliNome(txt_Nome.getText().trim());
-          c.setCliRua(txt_Rua.getText().trim());
+          c.setCliCodigo(Integer.parseInt(txt_CodigoCliente.getText())); 
+          c.setCliNome(txt_Nome.getText());
+          c.setCliRua(txt_Rua.getText());
           c.setCliNumero((Integer) spn_Numero.getValue());                    
-          c.setCliBairro(txt_Bairro.getText().trim());
-          c.setCliCidade(txt_Cidade.getText().trim());
+          c.setCliBairro(txt_Bairro.getText());
+          c.setCliCidade(txt_Cidade.getText());
           c.setCliEstado(cmb_Estado.getSelectedItem().toString());
-          c.setCliCep(txt_CEP.getText().trim());
-          c.setCliEmail(txt_Email.getText().trim());
-          c.setCliTelefone(txt_Telefone.getText().trim());
+          c.setCliCep(txt_CEP.getText());
+          c.setCliEmail(txt_Email.getText());
+          c.setCliTelefone(txt_Telefone.getText());
 
           // salva
           ClienteDAO cdao = new ClienteDAO();

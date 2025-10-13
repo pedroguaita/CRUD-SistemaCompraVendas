@@ -11,7 +11,7 @@ public class TelaProduto extends javax.swing.JFrame {
      */
     public TelaProduto() {
         initComponents();
-         spn_Estoque.setModel(new javax.swing.SpinnerNumberModel(0, 0, Integer.MAX_VALUE, 1));
+         
     }
     
         private void limparFormulario() {
@@ -188,8 +188,8 @@ public class TelaProduto extends javax.swing.JFrame {
         
             try {
             // Cria o DAO e busca todos os produtos
-            dao.ProdutoDAO dao = new dao.ProdutoDAO();
-            java.util.List<beans.Produto> lista = dao.listar(); // método listar() no ProdutoDAO
+            ProdutoDAO dao = new ProdutoDAO();
+            java.util.List<Produto> lista = dao.listar(); // método listar() no ProdutoDAO
 
             // Pega o modelo da tabela
             javax.swing.table.DefaultTableModel model = 
@@ -215,10 +215,10 @@ public class TelaProduto extends javax.swing.JFrame {
         // TODO add your handling code here:
         
         Produto p = new Produto();
-        p.setProCodigo(Integer.parseInt(txt_Codigo.getText().trim()));
-        p.setProNome(txt_Nome.getText().trim());
-        p.setProDescricao(txt_Descricao.getText().trim());
-        p.setProPrecoVenda(Float.parseFloat(txt_Preco.getText().trim().replace(',', '.')));
+        p.setProCodigo(Integer.parseInt(txt_Codigo.getText()));
+        p.setProNome(txt_Nome.getText());
+        p.setProDescricao(txt_Descricao.getText());
+        p.setProPrecoVenda(Float.parseFloat(txt_Preco.getText()));
         p.setProQtdEstoque((Integer) spn_Estoque.getValue());
 
         new ProdutoDAO().inserir(p);  

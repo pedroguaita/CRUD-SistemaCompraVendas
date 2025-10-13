@@ -8,22 +8,17 @@ package telas;
 import beans.Nota;
 import beans.NotaItem;
 import beans.Produto;
-import dao.ClienteDAO;
-import dao.FornecedorDAO;
 import dao.NotaDAO;
+import dao.NotaItemDAO;
 import dao.ProdutoDAO;
 import conexao.Conexao;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.sql.Connection;
-import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.util.ArrayList;
-import java.util.List;
+
 
 /**
  * TelaNota: janela para lançar Notas de ENTRADA/SAÍDA.
@@ -32,62 +27,18 @@ import java.util.List;
  */
 
 public class TelaNota extends javax.swing.JFrame {
-     public TelaNota() {
-        initComponents();     // cria todos os componentes da tela
-        carregarTipos();      // preenche o combo de TIPO (SAÍDA/ENTRADA)
-        carregarProdutos();   // carrega "codigo - nome" dos produtos
-        carregarPessoas();    // carrega clientes (SAÍDA) ou fornecedores (ENTRADA)
-        lbl_Total.setText("0"); // começa com total 0
+    // Construtor: configura a tela e carrega os combos
+      public TelaNota() {
+        initComponents();
+        lbl_Total.setText("0");          // total inicial
 
-        // Quando muda o tipo (ENTRADA/SAÍDA), recarrega as pessoas
-        cmb_Tipo.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                carregarPessoas();
-            }
-        });
-    }
+        // Combos editáveis: você digita só o CÓDIGO
+        cmb_Cliente.setEditable(true);
+        cmb_Produto.setEditable(true);
 
-    // Preenche o combo de tipo de forma simples
-    private void carregarTipos() {
-        cmb_Tipo.removeAllItems();   // limpa primeiro
-        cmb_Tipo.addItem("SAÍDA");   // opção 1
-        cmb_Tipo.addItem("ENTRADA"); // opção 2
-    }
-
-    // Lê os produtos do banco e coloca no combo como "codigo - nome"
-    private void carregarProdutos() {
-        cmb_Produto.removeAllItems();              // limpa o combo
-        try {
-            List<Produto> lista = new ProdutoDAO().listar(); // busca produtos
-            for (Produto p : lista) {
-                cmb_Produto.addItem(p.getProCodigo() + " - " + p.getProNome()); // adiciona
-            }
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(this, "Erro ao carregar produtos: " + e.getMessage());
-        }
-    }
-
-    // Dependendo do tipo, carrega CLIENTE (SAÍDA) ou FORNECEDOR (ENTRADA)
-    private void carregarPessoas() {
-        String tipo = String.valueOf(cmb_Tipo.getSelectedItem()).toUpperCase(); // lê tipo
-        cmb_Cliente.removeAllItems(); // limpa o combo de pessoas
-        try {
-            if ("ENTRADA".equals(tipo)) {
-                jLabel5.setText("FORNECEDOR:");     // muda o rótulo
-                List<beans.Fornecedor> lista = new FornecedorDAO().listar(); // fornecedores
-                for (beans.Fornecedor f : lista) {
-                    cmb_Cliente.addItem(f.getForCodigo() + " - " + f.getForNome());
-                }
-            } else {
-                jLabel5.setText("CLIENTE:");        // muda o rótulo
-                List<beans.Cliente> lista = new ClienteDAO().listar();       // clientes
-                for (beans.Cliente c : lista) {
-                    cmb_Cliente.addItem(c.getCliCodigo() + " - " + c.getCliNome());
-                }
-            }
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(this, "Erro ao carregar lista: " + e.getMessage());
-        }
+        // Rótulo fixo (não alterna)
+        jLabel5.setText("PESSOA:");
+    
 }
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -288,167 +239,129 @@ public class TelaNota extends javax.swing.JFrame {
 
     private void btn_SalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_SalvarActionPerformed
         // TODO add your handling code here:
-           try {
-                // código da nota
-                int notaCodigo = Integer.parseInt(txt_Codigo.getText());
+         try {
+            // lê o que o usuário digitou/selecionou
+            int notaCodigo = Integer.parseInt(txt_Codigo.getText().trim());
+            String tipo    = (String) cmb_Tipo.getSelectedItem();
+            int pessoaCod  = Integer.parseInt((String) cmb_Cliente.getSelectedItem());
+            int proCodigo  = Integer.parseInt((String) cmb_Produto.getSelectedItem());
+            int quantidade = Integer.parseInt(txt_Quantidade.getText().trim());
 
-                // tipo
-                String tipo = String.valueOf(cmb_Tipo.getSelectedItem()).toUpperCase();
-                if (tipo.contains("ENTRADA")) { tipo = "ENTRADA"; } else { tipo = "SAIDA"; }
+            // define se é cliente ou fornecedor
+            Integer cliCodigo = "SAÍDA".equals(tipo)   ? pessoaCod : null;
+            Integer forCodigo = "ENTRADA".equals(tipo) ? pessoaCod : null;
 
-                // pega só os dígitos do código ANTES do hífen no combo de pessoa
-                String pessoaStr = String.valueOf(cmb_Cliente.getSelectedItem());   // ex: "10 - Scooby"
-                String codPessoaStr = pessoaStr.split("-", 2)[0].replaceAll("\\D", "");
-                int pessoaCodigo = Integer.parseInt(codPessoaStr);
-                Integer cliCodigo = ("SAIDA".equals(tipo)) ? pessoaCodigo : null;
-                Integer forCodigo = ("ENTRADA".equals(tipo)) ? pessoaCodigo : null;
-
-                // idem para produto
-                String prodStr = String.valueOf(cmb_Produto.getSelectedItem());     // ex: "1 - Arroz 5kg"
-                String codProdStr = prodStr.split("-", 2)[0].replaceAll("\\D", "");
-                int proCodigo = Integer.parseInt(codProdStr);
-
-                // quantidade: aceita só dígitos
-                int quantidade = Integer.parseInt(txt_Quantidade.getText().replaceAll("\\D", ""));
-
-                // preço do produto escolhido
-                float preco = 0f;
-                List<Produto> lista = new ProdutoDAO().listar();
-                for (Produto p : lista) {
-                    if (p.getProCodigo() == proCodigo) {
-                        preco = p.getProPrecoVenda();
-                        break;
-                    }
+            // busca o preço do produto pelo código (jeito simples)
+            float preco = 0f;
+            for (Produto p : new ProdutoDAO().listar()) {
+                if (p.getProCodigo() == proCodigo) {
+                    preco = p.getProPrecoVenda();
+                    break;
                 }
-
-                // total na tela
-                float total = preco * quantidade;
-                lbl_Total.setText(String.valueOf(total));
-
-                // grava cabeçalho
-                Nota n = new Nota();
-                n.setNotaCodigo(notaCodigo);
-                n.setNotaTipo(tipo);
-                n.setCliCodigo(cliCodigo);
-                n.setForCodigo(forCodigo);
-                n.setDataEmissao(new java.sql.Date(System.currentTimeMillis()));
-                NotaDAO notaDAO = new NotaDAO();
-                notaDAO.inserirNota(n);
-
-                // grava item 1
-                NotaItem it = new NotaItem();
-                it.setNotaCodigo(notaCodigo);
-                it.setItemNumero(1);
-                it.setProCodigo(proCodigo);
-                it.setQuantidade(quantidade);
-                it.setPrecoItem(preco);
-                java.util.List<NotaItem> itens = new java.util.ArrayList<NotaItem>();
-                itens.add(it);
-                notaDAO.inserirItens(itens);
-
-                // mostra item na tabela (visual)
-                DefaultTableModel m = (DefaultTableModel) tbl_Nota.getModel();
-                m.setRowCount(0);
-                m.addRow(new Object[]{ prodStr, quantidade, preco, total });
-
-            } catch (NumberFormatException e) {
-                JOptionPane.showMessageDialog(this, "Valores numéricos inválidos.");
-            } catch (Exception e) {
-                JOptionPane.showMessageDialog(this, "Erro ao salvar: " + e.getMessage());
             }
+
+            // total e label
+            float total = preco * quantidade;
+            lbl_Total.setText(String.valueOf(total));
+
+            // grava a nota (cabeçalho)
+            Nota n = new Nota();
+            n.setNotaCodigo(notaCodigo);
+            n.setNotaTipo(tipo);
+            n.setCliCodigo(cliCodigo);
+            n.setForCodigo(forCodigo);
+            n.setDataEmissao(new java.sql.Date(System.currentTimeMillis()));
+            new NotaDAO().inserirNota(n);
+
+            // grava 1 item
+            NotaItem it = new NotaItem();
+            it.setNotaCodigo(notaCodigo);
+            it.setItemNumero(1);
+            it.setProCodigo(proCodigo);
+            it.setQuantidade(quantidade);
+            it.setPrecoItem(preco);
+            new NotaItemDAO().inserir(it);
+
+            // mostra visualmente na tabela
+            DefaultTableModel m = (DefaultTableModel) tbl_Nota.getModel();
+            m.setRowCount(0);
+            m.addRow(new Object[]{ proCodigo, quantidade, preco, total });
+
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "Preencha números válidos.");
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Erro ao salvar: " + e.getMessage());
+        }
     }//GEN-LAST:event_btn_SalvarActionPerformed
 
     private void btn_LimparActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_LimparActionPerformed
         // TODO add your handling code here:
-        // Limpa campos e tabela e zera total
-            txt_Codigo.setText("");
-            txt_Data.setText("");
-            txt_Quantidade.setText("");
-            if (cmb_Tipo.getItemCount() > 0) cmb_Tipo.setSelectedIndex(0);
-            if (cmb_Cliente.getItemCount() > 0) cmb_Cliente.setSelectedIndex(0);
-            if (cmb_Produto.getItemCount() > 0) cmb_Produto.setSelectedIndex(0);
-            ((DefaultTableModel) tbl_Nota.getModel()).setRowCount(0);
-            lbl_Total.setText("0");
-        
+         txt_Codigo.setText("");
+        txt_Data.setText("");
+        txt_Quantidade.setText("");
+        if (cmb_Tipo.getItemCount() > 0)    cmb_Tipo.setSelectedIndex(0);
+        if (cmb_Cliente.getItemCount() > 0) cmb_Cliente.setSelectedIndex(0);
+        if (cmb_Produto.getItemCount() > 0) cmb_Produto.setSelectedIndex(0);
+        ((DefaultTableModel) tbl_Nota.getModel()).setRowCount(0);
+        lbl_Total.setText("0");
     }//GEN-LAST:event_btn_LimparActionPerformed
 
     private void btn_ListarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_ListarActionPerformed
-      String sql =
-        "SELECT n.nota_codigo, n.nota_tipo, n.data_emissao, " +
-        "       c.cli_nome AS pessoa_cliente, " +
-        "       f.for_nome AS pessoa_fornecedor, " +
-        "       SUM(i.quantidade * i.preco_item) AS total " +
-        "FROM nota n " +
-        "LEFT JOIN cliente    c ON c.cli_codigo = n.cli_codigo " +
-        "LEFT JOIN fornecedor f ON f.for_codigo = n.for_codigo " +
-        "LEFT JOIN nota_item  i ON i.nota_codigo = n.nota_codigo " +
-        "GROUP BY n.nota_codigo, n.nota_tipo, n.data_emissao, c.cli_nome, f.for_nome " +
-        "ORDER BY n.nota_codigo";
+        String sql =
+            "SELECT n.nota_codigo, n.nota_tipo, n.data_emissao, " +
+            "       c.cli_nome AS pessoa_cliente, " +
+            "       f.for_nome AS pessoa_fornecedor, " +
+            "       SUM(i.quantidade * i.preco_item) AS total " +
+            "FROM nota n " +
+            "LEFT JOIN cliente    c ON c.cli_codigo = n.cli_codigo " +
+            "LEFT JOIN fornecedor f ON f.for_codigo = n.for_codigo " +
+            "LEFT JOIN nota_item  i ON i.nota_codigo = n.nota_codigo " +
+            "GROUP BY n.nota_codigo, n.nota_tipo, n.data_emissao, c.cli_nome, f.for_nome " +
+            "ORDER BY n.nota_codigo";
 
         try {
-            Connection conn = new Conexao().getConexao();  // abre conexão
-            PreparedStatement ps = conn.prepareStatement(sql); // prepara o SELECT
-            ResultSet rs = ps.executeQuery();                  // executa
+            Connection conn = new Conexao().getConexao();
+            PreparedStatement ps = conn.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
 
-            // Modelo da tabelinha do diálogo de listagem
             DefaultTableModel model = new DefaultTableModel(
                 new Object[] { "CÓDIGO", "TIPO", "DATA", "PESSOA", "TOTAL" }, 0
             );
 
-            // Lê cada linha do resultado e monta o grid
             while (rs.next()) {
-                int codigo = rs.getInt("nota_codigo");
-                String tipo = rs.getString("nota_tipo");
-                java.sql.Date data = rs.getDate("data_emissao");
-
-                // escolhe exibir cliente (se tiver) ou fornecedor
                 String pessoa = rs.getString("pessoa_cliente");
                 if (pessoa == null || pessoa.equals("")) {
                     pessoa = rs.getString("pessoa_fornecedor");
                 }
-
                 double total = rs.getDouble("total");
-                if (rs.wasNull()) { // se não havia itens, considera 0
-                    total = 0.0;
-                }
+                if (rs.wasNull()) total = 0.0;
 
-                model.addRow(new Object[] { codigo, tipo, data, pessoa, total });
+                model.addRow(new Object[] {
+                    rs.getInt("nota_codigo"),
+                    rs.getString("nota_tipo"),
+                    rs.getDate("data_emissao"),
+                    pessoa,
+                    total
+                });
             }
 
-            // Monta a JTable e mostra dentro de um JOptionPane
             JTable tabela = new JTable(model);
             JScrollPane sp = new JScrollPane(tabela);
             sp.setPreferredSize(new java.awt.Dimension(700, 320));
             JOptionPane.showMessageDialog(this, sp, "Notas", JOptionPane.PLAIN_MESSAGE);
 
-            // fecha recursos
             rs.close();
             ps.close();
             conn.close();
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Erro ao listar: " + e.getMessage());
-        }
+        }  
     }//GEN-LAST:event_btn_ListarActionPerformed
-
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        try {
-            // Tenta aplicar o visual "Nimbus"
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } 
-        catch (ClassNotFoundException | InstantiationException | IllegalAccessException | UnsupportedLookAndFeelException ex) {
-            // se não conseguir, segue com o padrão
-        }
-    }
     
-
+     public static void main(String[] args) {
+        java.awt.EventQueue.invokeLater(() -> new TelaNota().setVisible(true));
+    }
+     
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btn_Limpar;
     private javax.swing.JButton btn_Listar;
