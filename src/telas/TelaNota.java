@@ -7,10 +7,8 @@ package telas;
 
 import beans.Nota;
 import beans.NotaItem;
-import beans.Produto;
 import dao.NotaDAO;
 import dao.NotaItemDAO;
-import dao.ProdutoDAO;
 import conexao.Conexao;
 
 import javax.swing.*;
@@ -18,6 +16,7 @@ import javax.swing.table.DefaultTableModel;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+
 
 
 /**
@@ -30,14 +29,13 @@ public class TelaNota extends javax.swing.JFrame {
     // Construtor: configura a tela e carrega os combos
       public TelaNota() {
         initComponents();
-        lbl_Total.setText("0");          // total inicial
 
-        // Combos editáveis: você digita só o CÓDIGO
+        // Combos editáveis: digite só o CÓDIGO
         cmb_Cliente.setEditable(true);
         cmb_Produto.setEditable(true);
 
-        // Rótulo fixo (não alterna)
-        jLabel5.setText("PESSOA:");
+        
+        lbl_Cliente.setText("CLIENTE:");
     
 }
     @SuppressWarnings("unchecked")
@@ -48,7 +46,7 @@ public class TelaNota extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
-        jLabel5 = new javax.swing.JLabel();
+        lbl_Cliente = new javax.swing.JLabel();
         cmb_Tipo = new javax.swing.JComboBox();
         txt_Codigo = new javax.swing.JTextField();
         txt_Data = new javax.swing.JTextField();
@@ -60,10 +58,10 @@ public class TelaNota extends javax.swing.JFrame {
         cmb_Produto = new javax.swing.JComboBox();
         txt_Quantidade = new javax.swing.JTextField();
         jLabel8 = new javax.swing.JLabel();
-        lbl_Total = new javax.swing.JLabel();
         btn_Salvar = new javax.swing.JButton();
         btn_Limpar = new javax.swing.JButton();
         btn_Listar = new javax.swing.JButton();
+        txt_Preco = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -79,8 +77,8 @@ public class TelaNota extends javax.swing.JFrame {
         jLabel4.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
         jLabel4.setText("DATA:");
 
-        jLabel5.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
-        jLabel5.setText("CLIENTE:");
+        lbl_Cliente.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
+        lbl_Cliente.setText("CLIENTE:");
 
         cmb_Tipo.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "ENTRADA", "SAÍDA" }));
 
@@ -116,7 +114,7 @@ public class TelaNota extends javax.swing.JFrame {
         cmb_Produto.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " " }));
 
         jLabel8.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
-        jLabel8.setText("TOTAL:");
+        jLabel8.setText("PREÇO:");
 
         btn_Salvar.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
         btn_Salvar.setText("SALVAR");
@@ -170,7 +168,7 @@ public class TelaNota extends javax.swing.JFrame {
                             .addComponent(jLabel2)
                             .addComponent(jLabel3)
                             .addComponent(jLabel4)
-                            .addComponent(jLabel5))
+                            .addComponent(lbl_Cliente))
                         .addGap(24, 24, 24)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(cmb_Tipo, 0, 147, Short.MAX_VALUE)
@@ -186,7 +184,7 @@ public class TelaNota extends javax.swing.JFrame {
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(cmb_Produto, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(txt_Quantidade, javax.swing.GroupLayout.DEFAULT_SIZE, 148, Short.MAX_VALUE)
-                            .addComponent(lbl_Total, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                            .addComponent(txt_Preco))))
                 .addGap(32, 32, 32))
         );
         layout.setVerticalGroup(
@@ -217,12 +215,12 @@ public class TelaNota extends javax.swing.JFrame {
                             .addComponent(jLabel7)
                             .addComponent(txt_Quantidade, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel8)
-                            .addComponent(lbl_Total, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                            .addComponent(txt_Preco, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel5)
+                    .addComponent(lbl_Cliente)
                     .addComponent(cmb_Cliente, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(65, 65, 65)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -239,32 +237,19 @@ public class TelaNota extends javax.swing.JFrame {
 
     private void btn_SalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_SalvarActionPerformed
         // TODO add your handling code here:
-         try {
-            // lê o que o usuário digitou/selecionou
-            int notaCodigo = Integer.parseInt(txt_Codigo.getText().trim());
+      try {
+            int notaCodigo = Integer.parseInt(txt_Codigo.getText());
             String tipo    = (String) cmb_Tipo.getSelectedItem();
             int pessoaCod  = Integer.parseInt((String) cmb_Cliente.getSelectedItem());
             int proCodigo  = Integer.parseInt((String) cmb_Produto.getSelectedItem());
-            int quantidade = Integer.parseInt(txt_Quantidade.getText().trim());
+            int quantidade = Integer.parseInt(txt_Quantidade.getText());
+            float preco    = Float.parseFloat(txt_Preco.getText()); // preço digitado
 
-            // define se é cliente ou fornecedor
             Integer cliCodigo = "SAÍDA".equals(tipo)   ? pessoaCod : null;
             Integer forCodigo = "ENTRADA".equals(tipo) ? pessoaCod : null;
 
-            // busca o preço do produto pelo código (jeito simples)
-            float preco = 0f;
-            for (Produto p : new ProdutoDAO().listar()) {
-                if (p.getProCodigo() == proCodigo) {
-                    preco = p.getProPrecoVenda();
-                    break;
-                }
-            }
-
-            // total e label
             float total = preco * quantidade;
-            lbl_Total.setText(String.valueOf(total));
 
-            // grava a nota (cabeçalho)
             Nota n = new Nota();
             n.setNotaCodigo(notaCodigo);
             n.setNotaTipo(tipo);
@@ -273,7 +258,6 @@ public class TelaNota extends javax.swing.JFrame {
             n.setDataEmissao(new java.sql.Date(System.currentTimeMillis()));
             new NotaDAO().inserirNota(n);
 
-            // grava 1 item
             NotaItem it = new NotaItem();
             it.setNotaCodigo(notaCodigo);
             it.setItemNumero(1);
@@ -282,7 +266,6 @@ public class TelaNota extends javax.swing.JFrame {
             it.setPrecoItem(preco);
             new NotaItemDAO().inserir(it);
 
-            // mostra visualmente na tabela
             DefaultTableModel m = (DefaultTableModel) tbl_Nota.getModel();
             m.setRowCount(0);
             m.addRow(new Object[]{ proCodigo, quantidade, preco, total });
@@ -296,18 +279,18 @@ public class TelaNota extends javax.swing.JFrame {
 
     private void btn_LimparActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_LimparActionPerformed
         // TODO add your handling code here:
-         txt_Codigo.setText("");
+        txt_Codigo.setText("");
         txt_Data.setText("");
         txt_Quantidade.setText("");
+        txt_Preco.setText("");
         if (cmb_Tipo.getItemCount() > 0)    cmb_Tipo.setSelectedIndex(0);
         if (cmb_Cliente.getItemCount() > 0) cmb_Cliente.setSelectedIndex(0);
         if (cmb_Produto.getItemCount() > 0) cmb_Produto.setSelectedIndex(0);
         ((DefaultTableModel) tbl_Nota.getModel()).setRowCount(0);
-        lbl_Total.setText("0");
     }//GEN-LAST:event_btn_LimparActionPerformed
 
     private void btn_ListarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_ListarActionPerformed
-        String sql =
+               String sql =
             "SELECT n.nota_codigo, n.nota_tipo, n.data_emissao, " +
             "       c.cli_nome AS pessoa_cliente, " +
             "       f.for_nome AS pessoa_fornecedor, " +
@@ -355,7 +338,8 @@ public class TelaNota extends javax.swing.JFrame {
             conn.close();
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Erro ao listar: " + e.getMessage());
-        }  
+        }
+                
     }//GEN-LAST:event_btn_ListarActionPerformed
     
      public static void main(String[] args) {
@@ -373,15 +357,15 @@ public class TelaNota extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JLabel lbl_Total;
+    private javax.swing.JLabel lbl_Cliente;
     private javax.swing.JTable tbl_Nota;
     private javax.swing.JTextField txt_Codigo;
     private javax.swing.JTextField txt_Data;
+    private javax.swing.JTextField txt_Preco;
     private javax.swing.JTextField txt_Quantidade;
     // End of variables declaration//GEN-END:variables
 }
